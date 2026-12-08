@@ -1,7 +1,6 @@
 package code;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -44,8 +43,7 @@ public class GameOver extends MouseAdapter {
 	}
 
 	public void render(Graphics g) {
-		Font fnt = new Font("arial", 1, 80);
-		g.setFont(fnt);
+		g.setFont(Fonts.GAME_OVER);
 		g.setColor(Color.white);
 		g.drawRect(380, 250, 500, 150);
 		g.drawString("GAMEOVER", 400, 350);

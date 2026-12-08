@@ -1,7 +1,6 @@
 package code;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -57,12 +56,10 @@ public class Menu extends MouseAdapter {
 
 	// Renders Buttons and Text
 	public void render(Graphics g) {
-		Font fnt = new Font("tahoma", 1, 50);
-		Font fnt2 = new Font("tahoma", 1, 25);
-		g.setFont(fnt);
+		g.setFont(Fonts.MENU_TITLE);
 		g.setColor(Color.BLACK);
 		g.drawString("ICE CREAM WARS", 425, 150);
-		g.setFont(fnt2);
+		g.setFont(Fonts.MENU_BUTTON);
 		g.drawRect(500, 260, 300, 60); // This is Play Button
 		g.drawString("PLAY", 620, 300);
 		//g.drawRect(500, 310, 300, 60);

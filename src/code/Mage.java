@@ -1,7 +1,6 @@
 package code;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
@@ -79,15 +78,14 @@ public class Mage extends GameObject {
 	}
 
 	public void render(Graphics g) {
-		Font fnt = new Font("tahoma", 1, 10);
 		if (this.getId() == ID.PlayerMage) {
-			g.drawImage(animation.getSprite(), x, y, null);
+			drawSprite(g, animation.getSprite());
 		} else if (this.getId() == ID.EnemyMage) {
-			g.drawImage(animation.getSprite(), x, y, null);
+			drawSprite(g, animation.getSprite());
 		}
-		g.setFont(fnt);
+		g.setFont(Fonts.HP);
 		g.setColor(Color.DARK_GRAY);
-		g.drawString("HP: " + this.getHealth(), this.getX(), (this.getY() - 20));
+		g.drawString("HP: " + this.getHealth(), (int) this.getRenderX(), (int) this.getRenderY() - 20);
 	}
 
 	public Rectangle getBounds() {
@@ -95,6 +93,10 @@ public class Mage extends GameObject {
 	}
 
 	public void collision() {
+		// The whole loop is skipped while this unit is still on attack cooldown.
+		if (timeKeep < 10) {
+			return;
+		}
 		for (int i = 0; i < handler.object.size(); i++) {
 			GameObject tempObject = handler.object.get(i);
 			if (timeKeep >= 10) {

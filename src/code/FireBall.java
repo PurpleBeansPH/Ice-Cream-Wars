@@ -57,7 +57,7 @@ public class FireBall extends GameObject {
 	}
 
 	public void render(Graphics g) {
-		g.drawImage(animation.getSprite(), x, y, null);
+		drawSprite(g, animation.getSprite());
 		// g.drawRect(x, y, 32, 16);
 	}
 

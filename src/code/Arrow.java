@@ -45,7 +45,7 @@ public class Arrow extends GameObject {
 	}
 
 	public void render(Graphics g) {
-		g.drawImage(image, x, y, null);
+		drawSprite(g, image);
 	}
 
 	public Rectangle getBounds() {

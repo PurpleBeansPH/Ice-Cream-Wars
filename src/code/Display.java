@@ -1,7 +1,6 @@
 package code;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 
@@ -64,14 +63,13 @@ public class Display {
 	 * we used this to display Gold and cooldown bar.
 	 */
 	public void render(Graphics g) {
-		Font fnt = new Font("tahoma", 1, 30);
 		g.drawImage(UI, 0, 0, null);
 		if (cooldownOn == 0) {
 			g.drawImage(CooldownOff, 425, 593, null);
 		} else {
 			g.drawImage(CooldownOn, 425, 593, null);
 		}
-		g.setFont(fnt);
+		g.setFont(Fonts.DISPLAY);
 		g.setColor(Color.DARK_GRAY);
 		g.drawString(" " + gold, 70, 46);
 	}

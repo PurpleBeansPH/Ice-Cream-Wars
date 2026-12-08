@@ -1,7 +1,6 @@
 package code;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
@@ -26,15 +25,14 @@ public class Tower extends GameObject {
 	}
 
 	public void render(Graphics g) {
-		Font fnt = new Font("tahoma", 1, 20);
 		if (this.getId() == ID.PlayerTower) {
-			g.drawImage(image, (int) x, (int) y, null);
+			drawSprite(g, image);
 		} else if (this.getId() == ID.EnemyTower) {
-			g.drawImage(image1, (int) x, (int) y, null);
+			drawSprite(g, image1);
 		}
-		g.setFont(fnt);
+		g.setFont(Fonts.TOWER_HP);
 		g.setColor(Color.DARK_GRAY);
-		g.drawString("HP: " + this.getHealth(), this.getX(), (this.getY() - 20));
+		g.drawString("HP: " + this.getHealth(), (int) this.getRenderX(), (int) this.getRenderY() - 20);
 	}
 
 	public Rectangle getBounds() {
