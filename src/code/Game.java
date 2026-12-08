@@ -39,7 +39,9 @@ public class Game extends Canvas implements Runnable {
 		this.addMouseListener(gameOver);
 		sound = new Sound("res/8bit_Loop_BackFromPurgatory.wav");  // Make sound Object
 		sound.continuous();
-		
+		// Load the background once instead of re-reading the file every frame.
+		graphic = new BufferedImageLoader().loadImage("res/Ice_Cream_Wars_Stage_Draft.png");
+
 		new Window(WIDTH, HEIGHT, "ICE CREAM WARS", this); // Make window(JFrame)
 	}
 	/*
@@ -47,18 +49,20 @@ public class Game extends Canvas implements Runnable {
 	 */
 	public synchronized void start() {
 		thread = new Thread(this);
-		thread.start();
 		running = true;
+		thread.start();
 	}
 	/*
 	 * Thread stop
 	 */
 	public synchronized void stop() {
-		try {
-			thread.join();
-			running = false;
-		} catch (Exception e) {
-			e.printStackTrace();
+		running = false;
+		if (Thread.currentThread() != thread) {
+			try {
+				thread.join();
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
 		}
 	}
 	/*
@@ -88,17 +92,28 @@ public class Game extends Canvas implements Runnable {
 			long now = System.nanoTime();
 			delta += (now - lastTime) / ns;
 			lastTime = now;
+			boolean ticked = false;
 			while (delta >= 1) {
 				tick(); // Calls Tick Part
 				delta--;
+				ticked = true;
 			}
-			if (running)
+			// Only render when the game actually ticked. This caps rendering at
+			// 60 FPS instead of thousands of frames per second without vsync.
+			if (running && ticked) {
 				render(); // Calls Render Part
-			frames++;
+				frames++;
+			}
 			if (System.currentTimeMillis() - timer > 1000) {
 				timer += 1000;
 				System.out.println("FPS: " + frames);
 				frames = 0;
+			}
+			try {
+				Thread.sleep(1);
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+				running = false;
 			}
 		}
 		stop();
@@ -134,9 +149,9 @@ public class Game extends Canvas implements Runnable {
 			return;
 		}
 		Graphics g = bs.getDrawGraphics();
-		BufferedImageLoader loader = new BufferedImageLoader();
-		graphic = loader.loadImage("res/Ice_Cream_Wars_Stage_Draft.png");
-		g.drawImage(graphic, 0, 0, null);
+		if (graphic != null) {
+			g.drawImage(graphic, 0, 0, null);
+		}
 		handler.render(g);
 		if (gameState == STATE.Game) {
 			display.render(g);

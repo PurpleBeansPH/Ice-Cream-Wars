@@ -1,0 +1,15 @@
+# Build output
+build/
+bin/
+*.class
+*.jar
+
+# IDE / editor files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS junk
+.DS_Store
